@@ -2,9 +2,13 @@ cmake_minimum_required(VERSION 3.10)
 
 project(trax)
 
-find_program(CLANG_TIDY_EXE NAMES clang-tidy)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-if(CLANG_TIDY_EXE)
+option(TRAX_CLANG_TIDY "Esegue clang-tidy durante la build" OFF)
+
+if(TRAX_CLANG_TIDY)
+  find_program(CLANG_TIDY_EXE NAMES clang-tidy REQUIRED)
   set(CMAKE_CXX_CLANG_TIDY "${CLANG_TIDY_EXE}")
 endif()
 
